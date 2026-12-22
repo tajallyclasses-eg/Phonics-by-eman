@@ -463,4 +463,11 @@ document.addEventListener('click', e=>{
   if(b){ e.preventDefault(); play(b.dataset.audio, b); }
 });
 route();
-</script></body></html>
+</script><script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('/Phonics-by-eman/sw.js', {scope: '/Phonics-by-eman/'}).then(function (r) { r.update(); }).catch(function () {});
+  });
+}
+</script>
+</body></html>
